@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Mijn Eigen AI Agent</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #121212; color: white; display: flex; justify-content: center; padding: 40px; }
+    .chat-box { width: 400px; background: #1e1e1e; border-radius: 10px; padding: 20px; }
+    #messages { height: 300px; overflow-y: auto; border: 1px solid #333; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    .msg { margin: 8px 0; }
+    .user { color: #4fc3f7; }
+    .ai { color: #81c784; }
+    input { width: 72%; padding: 8px; border-radius: 5px; border: none; }
+    button { width: 24%; padding: 8px; background: #4fc3f7; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="chat-box">
+  <h2>Mijn AI Agent</h2>
+  <div id="messages">
+    <div class="msg ai"><b>AI:</b> Hoi! Stel me een vraag.</div>
+  </div>
+  <input type="text" id="userInput" placeholder="Typ een bericht..." onkeydown="if(event.key==='Enter') sendMessage()">
+  <button onclick="sendMessage()">Stuur</button>
+</div>
+
+<script>
+  function getAIResponse(text) {
+    const msg = text.toLowerCase();
+
+    if (msg.includes("hallo") || msg.includes("hoi")) {
+      return "Hoi! Hoe gaat het met jou?";
+    } else if (msg.includes("minecraft")) {
+      return "Minecraft is echt een topgame! Wat ben je aan het bouwen?";
+    } else if (msg.includes("wie ben jij")) {
+      return "Ik ben jouw zelfgemaakte AI-agent!";
+    } else if (msg.includes("tijd") || msg.includes("hoe laat")) {
+      return "Het is nu " + new Date().toLocaleTimeString('nl-NL') + ".";
+    } else {
+      return "Interessant! Ik leer nog steeds bij. Probeer eens te vragen naar 'Minecraft' of 'hoe laat' het is.";
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+    const userText = input.value.trim();
+
+    if (userText === "") return;
+
+    messages.innerHTML += `<div class="msg user"><b>Jij:</b> ${userText}</div>`;
+    const reply = getAIResponse(userText);
+    messages.innerHTML += `<div class="msg ai"><b>AI:</b> ${reply}</div>`;
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
