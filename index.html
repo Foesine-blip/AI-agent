@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <title>Mijn Eigen AI Agent</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #121212; color: white; display: flex; justify-content: center; padding: 40px; }
-    .chat-box { width: 400px; background: #1e1e1e; border-radius: 10px; padding: 20px; }
-    #messages { height: 300px; overflow-y: auto; border: 1px solid #333; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
-    .msg { margin: 8px 0; }
+    body { font-family: Arial, sans-serif; background: #121212; color: white; display: flex; justify-content: center; padding: 40px; transition: background 0.3s; }
+    .chat-box { width: 420px; background: #1e1e1e; border-radius: 10px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    #messages { height: 320px; overflow-y: auto; border: 1px solid #333; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    .msg { margin: 8px 0; line-height: 1.4; }
     .user { color: #4fc3f7; }
     .ai { color: #81c784; }
-    input { width: 72%; padding: 8px; border-radius: 5px; border: none; }
-    button { width: 24%; padding: 8px; background: #4fc3f7; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    input { width: 72%; padding: 10px; border-radius: 5px; border: none; outline: none; }
+    button { width: 24%; padding: 10px; background: #4fc3f7; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #29b6f6; }
   </style>
 </head>
 <body>
@@ -19,9 +20,9 @@
 <div class="chat-box">
   <h2>Mijn AI Agent</h2>
   <div id="messages">
-    <div class="msg ai"><b>AI:</b> Hoi! Stel me een vraag.</div>
+    <div class="msg ai"><b>AI:</b> Hoi! Ik ben klaar voor je opdrachten. Typ bijvoorbeeld <i>"help"</i> om te zien wat ik kan.</div>
   </div>
-  <input type="text" id="userInput" placeholder="Typ een bericht..." onkeydown="if(event.key==='Enter') sendMessage()">
+  <input type="text" id="userInput" placeholder="Typ een bericht of opdracht..." onkeydown="if(event.key==='Enter') sendMessage()">
   <button onclick="sendMessage()">Stuur</button>
 </div>
 
@@ -29,16 +30,44 @@
   function getAIResponse(text) {
     const msg = text.toLowerCase();
 
-    if (msg.includes("hallo") || msg.includes("hoi")) {
+    if (msg.includes("help")) {
+      return "Je kunt mij vragen naar: <b>hoi</b>, <b>minecraft</b>, <b>hoe laat</b>, <b>datum</b>, <b>grap</b>, <b>open youtube</b>, <b>open google</b>, <b>maak groen</b>, <b>maak donker</b> of <b>zoek [woord]</b>!";
+    } else if (msg.includes("hallo") || msg.includes("hoi")) {
       return "Hoi! Hoe gaat het met jou?";
     } else if (msg.includes("minecraft")) {
       return "Minecraft is echt een topgame! Wat ben je aan het bouwen?";
     } else if (msg.includes("wie ben jij")) {
-      return "Ik ben jouw zelfgemaakte AI-agent!";
+      return "Ik ben jouw zelfgemaakte AI-agent, gebouwd door jou!";
     } else if (msg.includes("tijd") || msg.includes("hoe laat")) {
       return "Het is nu " + new Date().toLocaleTimeString('nl-NL') + ".";
+    } else if (msg.includes("datum") || msg.includes("welke dag")) {
+      return "Vandaag is het " + new Date().toLocaleDateString('nl-NL') + ".";
+    } else if (msg.includes("grap")) {
+      const grappen = [
+        "Waarom nam de computer een jas mee? Omdat hij Windows open had staan!",
+        "Wat zegt een nul tegen een acht? Mooie riem!",
+        "Hoe noem je een boomerang die niet terugkomt? Een stok."
+      ];
+      return grappen[Math.floor(Math.random() * grappen.length)];
+    } else if (msg.includes("open youtube")) {
+      window.open("https://www.youtube.com", "_blank");
+      return "Ik open YouTube in een nieuw tabblad voor je!";
+    } else if (msg.includes("open google")) {
+      window.open("https://www.google.com", "_blank");
+      return "Ik open Google in een nieuw tabblad voor je!";
+    } else if (msg.includes("maak groen")) {
+      document.body.style.background = "#0a3d1c";
+      return "De achtergrond is nu hacker-groen!";
+    } else if (msg.includes("maak donker")) {
+      document.body.style.background = "#121212";
+      return "De achtergrond is weer terug naar donker.";
+    } else if (msg.startsWith("zoek ")) {
+      const zoekwoord = text.slice(5);
+      const url = "https://www.google.com" + "/search?q=" + encodeURIComponent(zoekwoord);
+      window.open(url, "_blank");
+      return "Ik zoek naar '" + zoekwoord + "' op Google!";
     } else {
-      return "Interessant! Ik leer nog steeds bij. Probeer eens te vragen naar 'Minecraft' of 'hoe laat' het is.";
+      return "Dat commando ken ik nog niet. Typ <b>help</b> om te zien wat ik al kan!";
     }
   }
 
